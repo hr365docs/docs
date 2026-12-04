@@ -59,6 +59,9 @@ $(document).ready(function () {
 "<li data-nav-id='./Ticket-Settings/' title='Show Resolved Ticket in Selected Tabs' class='sidelist'>" +
     "<a href='/sharepoint-helpdesk/modern/admin/settings/general/#display-resolved'>Show Resolved Ticket in Selected Tabs</a>" +
 "</li>" +
+"<li data-nav-id='./Integration-Settings/' title='Ticket Page Configuration' class='sidelist'>" +
+    "<a href='/sharepoint-helpdesk/modern/admin/settings/general/#Ticket-page-configuration'>Ticket Page Configuration</a>" +
+"</li>" +
 "<li data-nav-id='./Integration-Settings/' title='GCC Tenant' class='sidelist'>" +
     "<a href='/sharepoint-helpdesk/modern/admin/settings/general/#GCC-Tenant'>GCC Tenant</a>" +
 "</li>" +
@@ -100,6 +103,9 @@ $(document).ready(function () {
 "</li>" +
 "<li data-nav-id='./Language-Settings/' title='Language' class='sidelist'>" +
     "<a href='/sharepoint-helpdesk/modern/admin/settings/general/#Language1'>Language</a>" +
+"</li>" +
+"<li data-nav-id='./Edit-translated-text/' title='Edit Translated text ' class='sidelist'>" +
+    "<a href='/sharepoint-helpdesk/modern/admin/settings/general/#Edit-translated-text'>Edit Translated text </a>" +
 "</li>" +
 "<li data-nav-id='./General-Settings/' title='Naming Convention' class='sidelist'>" +
     "<a href='/sharepoint-helpdesk/modern/admin/settings/general/#naming-convention'>Naming Convention</a>" +
