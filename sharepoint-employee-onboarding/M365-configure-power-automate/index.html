@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang=en-us>
+
+<head>
+    <meta charset=utf-8>
+    <title>Employee Onboarding 365 | Setup Guide | Configure Power Automate</title>
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    <meta name=generator content="Hugo 0.92.2">
+    <meta name=description
+        content="Step-by-step setup guide to configure Power Automate for Employee Onboarding 365, register an Entra ID app, import the solution, and enable automated M365 user creation.">
+    <link rel=stylesheet href=https://hr365docs.github.io/docs/plugins/bootstrap/bootstrap.min.css>
+    <link rel=stylesheet href=https://hr365docs.github.io/docs/plugins/themify-icons/themify-icons.css>
+    <link rel=icon href=# type=image/x-icon>
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel=stylesheet>
+    <script src=https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.9.359/pdf.min.js></script>
+    <script src=https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.js></script>
+    <style>
+        :root {
+            --body-color: #f9f9f9;
+            --text-color: #636363;
+            --text-color-dark: #242738;
+            --white-color: #ffffff;
+            --light-color: #f8f9fa;
+            --font-family: Lato;
+        }
+
+        .custom-doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 14px;
+        }
+
+        .custom-doc-table th,
+        .custom-doc-table td {
+            border: 1px solid #d8e2ed;
+            padding: 10px 14px;
+            vertical-align: middle;
+        }
+
+        .custom-doc-table thead tr {
+            background-color: #eaf2fa;
+            color: #000;
+        }
+
+        .custom-doc-table thead th {
+            color: #000 !important;
+            font-weight: 700;
+            border-color: #eaf2fa;
+        }
+
+        .custom-doc-table tbody tr:nth-child(even) {
+            background-color: #f8fafd;
+        }
+
+        .custom-doc-table tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        .custom-doc-table tbody th {
+            color: #173860;
+            font-weight: 700;
+            width: 28%;
+        }
+
+        .custom-callout-note {
+            background-color: #eaf2fa;
+            border-left: 4px solid #1f6497;
+            padding: 12px 16px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .custom-callout-note p {
+            margin: 0;
+        }
+
+        .custom-callout-caution {
+            background-color: #fdf5e6;
+            border-left: 4px solid #d9534f;
+            padding: 12px 16px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .custom-callout-caution p {
+            margin: 0;
+        }
+
+        .col-lg-9 {
+            width: 100%;
+            max-width: 100%;
+            min-width: 100%;
+        }
+    </style>
+    <link href=https://hr365docs.github.io/docs/css/style.min.css rel=stylesheet media=screen>
+    <script src=https://hr365docs.github.io/docs/plugins/jquery/jquery-1.12.4.js></script>
+    <script src=https://hr365docs.github.io/docs/plugins/jquery/jquery-ui.js></script>
+    <script src=https://hr365docs.github.io/docs/plugins/bootstrap/bootstrap.min.js></script>
+    <script src=https://hr365docs.github.io/docs/plugins/match-height/jquery.matchHeight-min.js></script>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-TX9SKDMB');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TX9SKDMB" height="0" width="0"
+            style="display:none;visibility:hidden">
+        </iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <header class="shadow-bottom sticky-top bg-white">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container px-2 px-md-0">
+                <a class="navbar-brand px-2" href="https://hr365docs.github.io/docs/">
+                    <img class="img-fluid" src="../../../../../images/logo_.png" alt="HR365">
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation"
+                    aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" class="bi bi-x"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+                    </svg>
+                </button>
+                <div class="collapse navbar-collapse text-center common-header" id="navigation">
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="single section-sm pb-0">
+        <div class="container container-padding" style="padding-bottom: 1vw;">
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="p-lg-4 p-4 remove-padding bg-white" id="content">
+                        <div class="bg-light p-4 remove-padding">
+                            <li data-nav-id="./" title="Configure Power Automate for Employee Onboarding"
+                                class="sidelist" style="list-style-type:none;">
+
+                                <h2 id="power-automate-setup"><a class="header-icon-link highlight" href="#">
+                                        Configure Power Automate for Employee Onboarding
+                                        <i class="fas fa-link" style="font-size:12px; color:lightgray;"></i></a>
+                                </h2>
+                                <p>Import the Employee Onboarding solution into Power Automate, fill in its environment
+                                    variables, and turn on the flow that creates users in Microsoft 365 and adds them to
+                                    Teams and groups.</p>
+
+                                <h3>Setup at a glance</h3>
+                                <ol>
+                                    <li>Register an app in Microsoft Entra ID to get the Client ID, Tenant ID and Client
+                                        Secret.</li>
+                                    <li>Import the solution file (<code>.zip</code>) in Power Automate and enter all
+                                        environment variables.</li>
+                                    <li>Turn on the flow <strong>HR365 - EO365 | Sharepoint - Add user to teams and
+                                            groups</strong>.</li>
+                                    <li>In the app, turn on <strong>Create user in M365</strong> and validate the shared
+                                        mailbox.</li>
+                                </ol>
+                                <br>
+
+                                <h3>Before you start</h3>
+                                <ul style="list-style-type:disc">
+                                    <li>Sign in with a <strong>Global Admin</strong> or <strong>SharePoint
+                                            Administrator</strong> account.</li>
+                                    <li>You need site member (edit) access to the SharePoint site where the Onboarding
+                                        app is installed.</li>
+                                    <li>Have a shared mailbox ready. The signed-in user needs <strong>Send as</strong>,
+                                        <strong>Send on behalf</strong> and <strong>Read and manage</strong> permissions
+                                        on it.
+                                    </li>
+                                    <li>Download the solution file, e.g. <code>HR365OBM_SPFx_26_0624_1730.zip</code>. Do
+                                        not unzip it.</li>
+                                </ul>
+
+                                <hr>
+
+                                <!-- PART 1 -->
+                                <h3 id="part-1"><a class="header-icon-link highlight" href="#">
+                                        Part 1: Get the Client ID, Tenant ID and Client Secret
+                                        <i class="fas fa-link" style="font-size:12px; color:lightgray;"></i></a>
+                                </h3>
+                                <p>These Microsoft Graph details let the flow create users in M365 and add them to Teams
+                                    and groups.</p>
+
+                                <h5>Step 1: Open Microsoft Entra ID</h5>
+                                <p>Sign in to the Azure portal at <a href="https://portal.azure.com"
+                                        target="_blank">https://portal.azure.com</a>. Under <strong>Manage Microsoft
+                                        Entra ID</strong>, click <strong>View</strong>.</p>
+                                <img src="1.png" onclick="openModal('1.png')" alt="Step 1: Open Microsoft Entra ID"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 2: Go to App registrations</h5>
+                                <p>On the tenant <strong>Overview</strong> page, expand <strong>Manage</strong> in the
+                                    left menu and click <strong>App registrations</strong>. The <strong>Tenant
+                                        ID</strong> is also shown on this page.</p>
+                                <img src="2.png" onclick="openModal('2.png')" alt="Step 2: Go to App registrations"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 3: Start a new registration</h5>
+                                <p>Click <strong>New registration</strong>.</p>
+                                <img src="3.png" onclick="openModal('3.png')" alt="Step 3: Start a new registration"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 4: Register the application</h5>
+                                <p>Enter a <strong>Name</strong>, e.g. <code>EO365 App registration</code>. Leave
+                                    <strong>Supported account types</strong> as <strong>Single tenant only</strong> and
+                                    skip Redirect URI. Click <strong>Register</strong>.
+                                </p>
+                                <img src="4.png" onclick="openModal('4.png')" alt="Step 4: Register the application"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 5: Copy the Client ID and Tenant ID</h5>
+                                <p>The app's <strong>Overview</strong> page opens. Copy the <strong>Application (client)
+                                        ID</strong> and the <strong>Directory (tenant) ID</strong> and keep them for
+                                    later.</p>
+                                <img src="5.png" onclick="openModal('5.png')" alt="Step 5: Copy the Client ID and Tenant ID"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 6: Open API permissions</h5>
+                                <p>In the left menu under <strong>Manage</strong>, click <strong>API
+                                        permissions</strong>.</p>
+                                <img src="6.png" onclick="openModal('6.png')" alt="Step 6: Open API permissions"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 7: Add the Graph permissions and grant consent</h5>
+                                <p>Click <strong>Add a permission</strong> &rarr; <strong>Microsoft Graph</strong>, and
+                                    add each permission below as both <strong>Delegated</strong> and
+                                    <strong>Application</strong>. Then click <strong>Grant admin consent</strong>. Each
+                                    status should show <strong>Granted</strong>.
+                                </p>
+
+                                <table class="custom-doc-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Microsoft Graph permission</th>
+                                            <th>Type</th>
+                                            <th>Allows</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>Directory.ReadWrite.All</code></td>
+                                            <td>Delegated</td>
+                                            <td>Read and write directory data</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>Directory.ReadWrite.All</code></td>
+                                            <td>Application</td>
+                                            <td>Read and write directory data</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>User.ReadWrite.All</code></td>
+                                            <td>Delegated</td>
+                                            <td>Read and write all users' full profiles</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>User.ReadWrite.All</code></td>
+                                            <td>Application</td>
+                                            <td>Read and write all users' full profiles</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <img src="7.png" onclick="openModal('7.png')" alt="Step 7: Add Graph permissions and grant consent"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 8: Create a new client secret</h5>
+                                <p>In the left menu, click <strong>Certificates &amp; secrets</strong>. On the
+                                    <strong>Client secrets</strong> tab, click <strong>New client secret</strong>.
+                                </p>
+                                <img src="8.png" onclick="openModal('8.png')" alt="Step 8: Create a new client secret"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 9: Set the description and expiry</h5>
+                                <p>Enter a <strong>Description</strong> and choose when it <strong>Expires</strong>,
+                                    e.g. <strong>730 days (24 months)</strong>. Click <strong>Add</strong>.</p>
+                                <img src="9.png" onclick="openModal('9.png')" alt="Step 9: Set the description and expiry"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 10: Copy the Client Secret</h5>
+                                <p>Copy the secret's <strong>Value</strong> (not the Secret ID) with the copy icon.</p>
+                                <div class="custom-callout-caution">
+                                    <p><strong>Important:</strong> Copy the secret value now. It is hidden once you
+                                        leave the page. Note the expiry date, since you will need a new secret before
+                                        then.</p>
+                                </div>
+                                <img src="10.png" onclick="openModal('10.png')" alt="Step 10: Copy the Client Secret"
+                                    width="100%">
+                                <br><br>
+
+                                <hr>
+
+                                <!-- PART 2 -->
+                                <h3 id="part-2"><a class="header-icon-link highlight" href="#">
+                                        Part 2: Import the solution in Power Automate
+                                        <i class="fas fa-link" style="font-size:12px; color:lightgray;"></i></a>
+                                </h3>
+
+                                <h5>Step 11: Open Import solution</h5>
+                                <p>In Power Automate, go to <strong>Solutions</strong> in the left menu and click
+                                    <strong>Import solution</strong>.
+                                </p>
+                                <img src="11.png" onclick="openModal('11.png')" alt="Step 11: Open Import solution"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 12: Select the file</h5>
+                                <p>Click <strong>Browse</strong>, pick the downloaded <code>.zip</code> file, then click
+                                    <strong>Next</strong>.
+                                </p>
+                                <img src="12.png" onclick="openModal('12.png')" alt="Step 12: Select the file"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 13: Review the details</h5>
+                                <p>Check the solution name (<code>HR365OBM_SPFx</code>) and version, then click
+                                    <strong>Next</strong>. On the connections step, make sure every connection shows a
+                                    green check, then click <strong>Next</strong>. Click the  <a href="./HR365OBM_SPFx_26_0624_1730 1.zip"><strong> Download the solution file</strong></a> link to download the file.
+                                </p>
+                                <img src="13.png" onclick="openModal('13.png')" alt="Step 13: Review the details"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 14: Enter the environment variables</h5>
+                                <p>Fill in each variable as below:</p>
+
+                                <table class="custom-doc-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Variable</th>
+                                            <th>Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th><code>ClientId</code></th>
+                                            <td>Application (client) ID from Step 5</td>
+                                        </tr>
+                                        <tr>
+                                            <th><code>TenantId</code></th>
+                                            <td>Directory (tenant) ID from Step 5</td>
+                                        </tr>
+                                        <tr>
+                                            <th><code>ClientSecret</code></th>
+                                            <td>Secret value from Step 10</td>
+                                        </tr>
+                                        <tr>
+                                            <th><code>Application_URL(EO365)</code></th>
+                                            <td>Onboarding app page URL, up to <code>.aspx</code></td>
+                                        </tr>
+                                        <tr>
+                                            <th><code>SupportMailBox(OBM)</code></th>
+                                            <td>Shared mailbox address</td>
+                                        </tr>
+                                        <tr>
+                                            <th><code>AdminCenter URL</code></th>
+                                            <td>SharePoint admin center URL</td>
+                                        </tr>
+                                        <tr>
+                                            <th><code>OBM_SiteURL</code></th>
+                                            <td>Site where the app is installed, up to the site name</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <ul style="list-style-type:disc">
+                                    <li><strong>Application URL:</strong> Open the Employee Onboarding app in your
+                                        browser and copy the address up to and including <code>.aspx</code>. Paste it
+                                        into <code>Application_URL(EO365)</code>, e.g.
+                                        <code>https://contoso.sharepoint.com/sites/onboarding/SitePages/EO-365.aspx</code>.
+                                    </li>
+                                </ul>
+                                <img src="14.png" onclick="openModal('14.png')" alt="Step 14a: Copy Application URL"
+                                    width="100%">
+                                <br><br>
+
+                                <ul style="list-style-type:disc">
+                                    <li><strong>Admin Center URL:</strong> Enter your SharePoint admin center URL in
+                                        <code>AdminCenter URL</code>. It is your tenant name followed by
+                                        <code>-admin</code>, e.g. <code>https://contoso-admin.sharepoint.com/</code>.
+                                    </li>
+                                </ul>
+                                <img src="15.png" onclick="openModal('15.png')" alt="Step 14b: Enter environment variables"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 15: Import</h5>
+                                <p>When all variables are filled in, click <strong>Import</strong>. A progress banner
+                                    shows while it imports. Wait about 5 minutes, then refresh the page.</p>
+                                <img src="16.png" onclick="openModal('16.png')" alt="Step 15: Import solution"
+                                    width="100%">
+                                <br><br>
+
+                                <hr>
+
+                                <!-- PART 3 -->
+                                <h3 id="part-3"><a class="header-icon-link highlight" href="#">
+                                        Part 3: Turn on the flow
+                                        <i class="fas fa-link" style="font-size:12px; color:lightgray;"></i></a>
+                                </h3>
+
+                                <h5>Step 16: Open the imported solution</h5>
+                                <p>When the import finishes, click <strong>HR365 Employee Onboarding Solution</strong>
+                                    in the solutions list.</p>
+                                <img src="17.png" onclick="openModal('17.png')" alt="Step 16: Open the imported solution"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 17: Turn on the flow</h5>
+                                <p>Click the <strong>Objects</strong> icon, then <strong>Cloud flows</strong>. Search
+                                    for <strong>HR365 - EO365 | Sharepoint - Add user to teams and groups</strong>,
+                                    click the menu and choose <strong>Turn on</strong>. Once it is on, the menu shows
+                                    <strong>Turn off</strong>.
+                                </p>
+                                <img src="18.png" onclick="openModal('18.png')" alt="Step 17: Turn on the flow"
+                                    width="100%">
+                                <br><br>
+
+                                <hr>
+
+                                <!-- PART 4 -->
+                                <h3 id="part-4"><a class="header-icon-link highlight" href="#">
+                                        Part 4: Configure the Onboarding app
+                                        <i class="fas fa-link" style="font-size:12px; color:lightgray;"></i></a>
+                                </h3>
+
+                                <h5>Step 18: Open Create user in M365</h5>
+                                <p>In the Employee Onboarding app, go to <strong>Settings</strong>. Under
+                                    <strong>Features</strong>, click <strong>Create user in M365</strong>.
+                                </p>
+                                <img src="19.png" onclick="openModal('19.png')" alt="Step 18: Open Create user in M365"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 19: Turn on the toggle</h5>
+                                <p>Switch <strong>Create user in M365</strong> <strong>On</strong>. Pick the
+                                    <strong>Default Domain</strong> and <strong>Default Email Format</strong>, and click
+                                    <strong>Save</strong> for each.
+                                </p>
+                                <img src="20.png" onclick="openModal('20.png')" alt="Step 19: Turn on the toggle"
+                                    width="100%">
+                                <br><br>
+
+                                <h5>Step 20: Validate the shared mailbox</h5>
+                                <p>Back in <strong>Settings</strong>, under <strong>Notifications</strong>, click
+                                    <strong>Shared Mail Box ID</strong>.
+                                </p>
+                                <img src="21.png" onclick="openModal('21.png')" alt="Step 20a: Open Shared Mail Box ID"
+                                    width="100%">
+                                <br><br>
+
+                                <p>Click <strong>Validate</strong>. All three steps should show a green check, ending
+                                    with <strong>Power automate validated the mailbox successfully</strong>. Setup is
+                                    done.</p>
+                                <img src="22.png" onclick="openModal('22.png')" alt="Step 20b: Validate Shared Mail Box ID"
+                                    width="100%">
+                                <br><br>
+
+                                <hr>
+
+                                <h3 id="troubleshooting"><a class="header-icon-link highlight" href="#">
+                                        Troubleshooting
+                                        <i class="fas fa-link" style="font-size:12px; color:lightgray;"></i></a>
+                                </h3>
+                                <ul style="list-style-type:disc">
+                                    <li><strong>Users aren't created in M365:</strong> Check that the flow is turned on,
+                                        the <strong>Create user in M365</strong> toggle is on, and admin consent was
+                                        granted for the app's permissions.</li>
+                                    <li><strong>Flow fails on authentication:</strong> Recheck <code>ClientId</code>,
+                                        <code>TenantId</code> and <code>ClientSecret</code>. Secrets expire, so create a
+                                        new one and update the variable if needed.
+                                    </li>
+                                    <li><strong>Mailbox validation fails:</strong> Check that
+                                        <code>SupportMailBox(OBM)</code> matches the shared mailbox and the user has
+                                        <strong>Send as</strong> permission.
+                                    </li>
+                                </ul>
+                                <img src="23.png" onclick="openModal('23.png')" alt="Troubleshooting reference"
+                                    width="100%">
+
+                            </li>
+                        </div>
+
+                        <p class="post-meta border-bottom pb-3 mb-0 mt-3" id="date"></p>
+                        <nav class="pagination mt-3">
+                            <a class="nav nav-prev" href="../" aria-label="Previous page"><i
+                                    class="ti-arrow-left mr-2"></i> <span
+                                    class="d-none d-md-block">Installation</span></a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close_bt cursor_bt" onclick="closeModal()">&times;</span>
+            <div class="mySlides">
+                <img src="" id="imageId" style="width:100%">
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="/footer/index.js"></script>
+    <script src="../../../../../js/script.min.js"></script>
+
+    <script>
+        function openModal(src) {
+            document.getElementById("imageId").src = src;
+            document.getElementById("myModal").style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+
+        date = new Date().toLocaleDateString();
+        document.getElementById("date").innerHTML = date;
+    </script>
+    <script src="../../../../.././js/header-footer.js"></script>
+    <script src="/js/plus-toggle.js"></script>
+</body>
+
+</html>
